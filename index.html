@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Hub</title>
+    <link rel="stylesheet" href="bubble.css">
+    <link rel="stylesheet" href="sidebar.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+</head>
+
+<body>
+    <div class="hero">
+        <i class="fa-solid fa-bars"></i>
+        <div class="side-bar hide">
+            <span>Rise Bubbles</span>
+            <i class="fa-solid fa-xmark"></i>
+            <div class="navigation">
+                <div class="navBox">
+                    <i class="fa-regular fa-building"></i>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="navBox">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <a href="contactus.html">Contact Us</a>
+                </div>
+                <div class="navBox">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <a href="dynamic.html">Explore Anime</a>
+                </div>
+                <div class="navBox">
+                    <span class="material-symbols-outlined">
+                        login
+                    </span>
+                    <a href="login.html">Login</a>
+                </div>
+                <div class="navBox">
+                    <span class="material-symbols-outlined">
+                        server_person
+                    </span>
+                    <a href="signup.html">Signup</a>
+                </div>
+            </div>
+            <div class="social_media">
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-github"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-square-linkedin"></i>
+            </div>
+        </div>
+        <div class="navbar">
+            <div class="T">
+                <div class="bubbles">
+                    RISE
+
+                    <!-- <div class ="background-with-text">RISE BUBBLES -->
+                    <!--  -->
+                    <!-- </div> -->
+                </div>
+                <div class="B">BUBBLES</div>
+            </div>
+            <!-- <a href="signup.html" class="signup-button">Sign Up</a> -->
+            <!-- <a href="signup.html" class="signup-button">Sign Up</a> -->
+            <!-- <button type="button" id="signup btn">sign up</button> -->
+            <div class="a">
+                <a href="signup.html" target="_blank">Signup</a>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <small>Welcome to my website</small>
+        <h1>YOUR <br>VISION ANIME </h1>
+        <a href="dynamic.html" class="take-A-Tour-link" target="_blank">
+
+            <button type="button" id="takeATourBtn">TAKE A ANIME BUTTON </button>
+        </a>
+    </div>
+
+    </div>
+    </div>
+
+    <div class="bubble">
+        <img src="bubble.png">
+        <img src="bubble.png">
+        <img src="bubble.png">
+        <img src="bubble.png">
+        <img src="bubble.png">
+        <img src="bubble.png">
+        <img src="bubble.png">
+
+    </div>
+    </div>
+    <script>
+        let menu = document.querySelector(".fa-bars");
+        let sideBar = document.querySelector(".side-bar");
+        let content = document.querySelector(".content");
+        let close = document.querySelector(".fa-xmark");
+        let name = document.querySelector(".T");
+        menu.addEventListener("click", () => {
+            menu.setAttribute("id", "hide");
+            sideBar.classList.remove("hide");
+            content.style.marginLeft = "300px";
+            close.classList.remove("hide");
+            name.setAttribute("id", "hide");
+        });
+        close.addEventListener("click", () => {
+            sideBar.classList.add("hide");
+            content.style.marginLeft = "0px";
+            menu.setAttribute("id", "visible");
+            menu.classList.remove("hide");
+            close.classList.add("hide")
+            name.setAttribute("id", "visible");
+        });
+    </script>
+    <!-- Link to our new JavaScript file -->
+    <script src="script.js"></script>
+</body>
+
+</html>

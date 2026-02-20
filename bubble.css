@@ -1,0 +1,464 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box; /* Added for consistent sizing */
+}
+.hero{
+    width: 100%;
+    height: 100vh;
+    background-image: url(background2.jpg); /* Using your provided background image */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    color: #fbfcfd; /* Ensure text is visible on dark background */
+}
+.logo{
+    width: 100px;
+    cursor: pointer;
+}
+.navbar{
+    width: 85%;
+    height: 15%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+button, .design a{ /* Combined button and design a for consistent styling */
+    color: #fbfcfd;
+    padding: 10px 25px;
+    background: linear-gradient(135deg, #0CB0EF, #070808); /* Blue gradient for buttons */
+    border: 1px solid#fff;
+    border-radius: 20px;
+    outline: none;
+    cursor: pointer;
+    text-decoration: none; /* For the anchor tag */
+    transition: all 0.3s ease; /* Smooth transitions */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: inline-flex; /* To center text if needed */
+    align-items: center;
+    justify-content: center;
+}
+
+
+.content{
+    color: #fbfcfd;
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%);
+    z-index: 2;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); /* Add text shadow for readability */
+}
+h1{
+    font-size: 80px;
+    margin: 10px 0 30px;
+    line-height: 80px;
+    text-transform: uppercase;
+}
+.menu{
+    display: block;
+    width: 25px;
+    margin-top: 0; /* Remove top margin from here, use padding on side-bar */
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.menu:hover {
+    transform: scale(1.1);
+}
+.social-links img .useful-links img{
+    width: 25px;
+    margin: 5 auto;
+    cursor: pointer;
+}
+.social-links img:hover, .useful-links img:hover {
+    transform: scale(1.1);
+}
+
+.social-links, .useful-links{ /* Removed absolute positioning for cleaner flow within sidebar */
+    width: 100%; /* Take full width of sidebar */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Spacing between icons */
+}
+
+/* Specific positioning for side-bar children is now handled by flex-direction: column and justify-content: space-between */
+
+
+.bubble img{
+    width: 60px;
+    animation: bubble 7s linear infinite;
+    /* Added filter to make bubbles glow a bit */
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+}
+
+.bubble{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content:space-around ;
+    position: absolute;
+    bottom: -70px;
+    z-index: 1; /* Ensure bubbles are behind content but visible */
+    pointer-events: none; /* Bubbles should not block interaction */
+}
+
+@keyframes bubble{
+    0%{
+        transform: translateY(0);
+        opacity: 0;
+}
+    50%{
+        opacity: 1;
+    }
+    70%{
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(-80vh);
+        opacity: 0;
+    }
+}
+/* Bubble delays as per your original code */
+.bubble :nth-child(1){ animation-delay: 2s; width: 25px; }
+.bubble :nth-child(2){ animation-delay: 1s; }
+.bubble :nth-child(3){ animation-delay: 4.5s; width: 29px; }
+.bubble :nth-child(4){ animation-delay: 3s; }
+.bubble :nth-child(5){ animation-delay: 6s; width: 23px; }
+.bubble :nth-child(6){ animation-delay: 7s; }
+.bubble :nth-child(7){ animation-delay: 7.5s; width: 27px; }
+
+
+.navbar a{
+    text-decoration: none;
+    color: white;
+}
+
+.design{
+    width: auto; /* Adjusted width */
+    height: auto; /* Adjusted height */
+    border: 1px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    padding: 0; /* Removed padding here as button itself has padding */
+    background: none; /* No background on the div itself */
+    box-shadow: none; /* No shadow on the div itself */
+}
+
+/* NEW STYLES FOR DYNAMIC CONTENT AREA, ANIME CARDS, SEARCH, AND MODAL */
+.dynamic-content-section {
+    position: relative; /* Allows content to flow after hero */
+    width: calc(100% - 50px); /* Adjust for fixed sidebar width */
+    margin-left: 0; /* Align to the left */
+    padding: 40px 20px; /* Padding for content */
+    background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent dark background */
+    min-height: 100vh; /* Ensure it takes up space */
+    z-index: 3; /* Above bubbles, below sidebar */
+    padding-right: 70px; /* Space for the fixed sidebar */
+    float: left; /* Allow content to float next to the sidebar */
+}
+    
+
+
+.section-title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #0CB0EF; /* Light blue color */
+    text-shadow: 2px 2px 10px rgba(0, 176, 239, 0.5); /* Blue glow */
+    font-weight: bold;
+}
+
+.search-bar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+#animeSearchInput {
+    width: 100%;
+    max-width: 500px;
+    padding: 15px 20px;
+    border: 2px solid #0CB0EF; /* Blue border */
+    border-radius: 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fbfcfd;
+    font-size: 1.1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 176, 239, 0.3); /* Soft blue shadow */
+}
+
+#animeSearchInput::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#animeSearchInput:focus {
+    box-shadow: 0 0 25px rgba(0, 176, 239, 0.7); /* More intense glow on focus */
+    border-color: #0CB0EF;
+}
+
+.anime-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid */
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.anime-card {
+    background-color: rgba(255, 255, 255, 0.05); /* Lighter card background */
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0, 176, 239, 0.2); /* Subtle blue border */
+}
+
+.anime-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 176, 239, 0.5); /* Glowing effect on hover */
+}
+
+.anime-card img {
+    width: 100%;
+    height: 350px; /* Fixed height for consistency */
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.anime-card:hover img {
+    opacity: 0.8;
+}
+
+.anime-card-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.anime-card-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #0CB0EF;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.anime-card-info p {
+    font-size: 0.95rem;
+    color: #bbb;
+    margin-bottom: 5px;
+}
+
+.anime-card-info .rating {
+    font-size: 1.1rem;
+    color: #FFD700; /* Gold color for rating */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0, 0, 0, 0.8); /* Black w/ opacity */
+    backdrop-filter: blur(5px); /* Blurred background */
+    justify-content: center; /* Center content */
+    align-items: center;
+}
+
+.modal-content {
+    background-color: rgba(20, 20, 30, 0.95); /* Darker, slightly transparent background */
+    margin: auto;
+    padding: 40px;
+    border: 1px solid #0CB0EF;
+    width: 80%; /* Could be responsive */
+    max-width: 800px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 176, 239, 0.6);
+    position: relative;
+    animation: fadeInModal 0.4s ease-out;
+    color: #fbfcfd;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #0CB0EF;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#modalContentBody img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+#modalContentBody h3 {
+    font-size: 2.5rem;
+    color: #0CB0EF;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 8px rgba(0, 176, 239, 0.5);
+}
+
+#modalContentBody p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+#modalContentBody .modal-genre, #modalContentBody .modal-rating {
+    font-size: 1.1rem;
+    color: #bbb;
+    margin-bottom: 10px;
+}
+#modalContentBody .modal-rating span {
+    color: #FFD700;
+    font-weight: bold;
+}
+#modalContentBody .watch-now-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #28a745, #218838); /* Green gradient */
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4);
+}
+
+#modalContentBody .watch-now-button:hover {
+    background: linear-gradient(135deg, #218838, #28a745);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.6);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    border: 5px solid #f3f3f3; /* Light grey */
+    border-top: 5px solid #0CB0EF; /* Blue */
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 50px auto;
+    display: none; /* Hidden by default, shown by JS */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .content h1 {
+        font-size: 3.5rem;
+        line-height: 1.2;
+    }
+    .dynamic-content-section {
+        width: 100%; /* Full width on smaller screens */
+        padding-right: 20px; /* Adjust padding */
+    }
+    .side-bar {
+        width: 0; /* Hide sidebar completely on mobile unless explicitly opened */
+        overflow: hidden;
+        transition: width 0.3s ease-in-out;
+    }
+    .side-bar.active { /* Class to show sidebar on mobile */
+        width: 50px;
+    }
+    .menu {
+        position: fixed; /* Keep menu icon visible */
+        right: 10px;
+        top: 10px;
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 5px;
+        border-radius: 5px;
+        z-index: 1001;
+    }
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+    #modalContentBody h3 {
+        font-size: 1.8rem;
+    }
+}
+.bubbles{
+    background-image: url("bubble.png");
+    width: 45px;
+    height: 45px;
+    background-size: contain;
+    background-repeat: no-repeat;
+   display : flex;
+   align-items: center;
+   
+
+}
+.background-with-text{
+    text-align: center;
+    font: bold;
+}
+.T{
+    display: flex;
+    font-weight: 700;
+    
+}
+.B{
+    margin-top: 12.5px;
+
+}
+.a{
+    
+            height: 30px;
+            width: 80px;
+            border: 2px solid white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0CB0EF, #070808); /* Blue gradient for buttons */
+        }
+        .a a{
+            text-decoration: none;
+            color: white;
+        }
+

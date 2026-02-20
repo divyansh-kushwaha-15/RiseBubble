@@ -1,0 +1,319 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #a8c0ff, #3f2b96); /* Gradient background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Use min-height to ensure full height even with less content */
+    margin: 0;
+    color: #333;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding: 20px; /* Add padding for small screens */
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px; /* Slightly wider max-width */
+    box-sizing: border-box;
+}
+
+/* Form Card Styling */
+.form-card {
+    background: #fff;
+    padding: 45px; /* Increased padding */
+    border-radius: 15px; /* More rounded corners */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.form-card:hover {
+    transform: translateY(-8px); /* More pronounced lift effect */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Typography */
+.form-title {
+    font-size: 2.4rem; /* Larger title */
+    font-weight: 700; /* Bolder title */
+    margin-bottom: 12px;
+    color: #2c3e50;
+}
+
+.form-subtitle {
+    font-size: 1.05rem;
+    color: #7f8c8d;
+    margin-bottom: 35px; /* Increased margin */
+}
+
+/* Form Groups and Inputs */
+.form-group {
+    text-align: left;
+    margin-bottom: 22px; /* Increased margin between groups */
+    position: relative; /* For error messages */
+}
+
+label {
+    display: block;
+    font-size: 0.95rem; /* Slightly larger label */
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 14px 18px; /* Larger padding for inputs */
+    border: 1px solid #e0e0e0; /* Lighter border */
+    border-radius: 10px; /* More rounded input fields */
+    box-sizing: border-box;
+    font-size: 1.05rem; /* Slightly larger text in inputs */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fcfcfc;
+}
+
+input:focus {
+    outline: none;
+    border-color: #6a82fb; /* Blue focus color */
+    box-shadow: 0 0 8px rgba(106, 130, 251, 0.4);
+}
+
+/* Password input wrapper for eye icon */
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    padding-right: 45px; /* Space for the icon */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: #333;
+}
+
+/* Password Requirements List */
+.password-requirements {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #777;
+    text-align: left;
+}
+
+.password-requirements li {
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.password-requirements li i {
+    margin-right: 8px;
+    font-size: 0.9rem;
+}
+
+.password-requirements li.valid i {
+    color: #27ae60; /* Green for valid */
+}
+
+.password-requirements li.invalid i {
+    color: #e74c3c; /* Red for invalid */
+}
+
+/* Checkbox and Link Styling */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 30px;
+    margin-bottom: 35px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 12px;
+    margin-top: 5px;
+    min-width: 18px; /* Ensure checkbox is visible */
+    min-height: 18px;
+    accent-color: #6a82fb; /* Custom checkbox color */
+}
+
+.checkbox-label {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+.checkbox-label a {
+    color: #6a82fb;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.checkbox-label a:hover {
+    text-decoration: underline;
+    color: #4a67e0;
+}
+
+/* Sign Up Button */
+.signup-btn {
+    width: 100%;
+    padding: 16px; /* Larger button padding */
+    background: linear-gradient(45deg, #6a82fb, #fc5c7d); /* Gradient button */
+    color: #fff;
+    border: none;
+    border-radius: 10px; /* More rounded button */
+    font-size: 1.15rem; /* Larger button text */
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.signup-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    opacity: 0.9;
+}
+
+.signup-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Log In Link */
+.login-link {
+    font-size: 0.95rem;
+    color: #666;
+    margin-top: 30px;
+}
+
+.login-link a {
+    color: #6a82fb;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.login-link a:hover {
+    color: #4a67e0;
+    text-decoration: underline;
+}
+
+/* Error Message Styling */
+.error-message {
+    color: #e74c3c; /* Red for errors */
+    font-size: 0.8rem;
+    margin-top: 5px;
+    text-align: left;
+    height: 1.2em; /* Reserve space to prevent layout shifts */
+}
+
+input.invalid {
+    border-color: #e74c3c !important; /* Force red border for invalid inputs */
+    box-shadow: 0 0 5px rgba(231, 76, 60, 0.5) !important;
+}
+
+/* Custom Message Box for Success/Error feedback */
+.message-box {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: none; /* Hidden by default */
+    align-items: center;
+    gap: 15px;
+    z-index: 1000;
+    font-size: 0.95rem;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+.message-box.show {
+    display: flex;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.message-box.success {
+    background-color: #27ae60; /* Green for success */
+}
+
+.message-box.error {
+    background-color: #e74c3c; /* Red for error */
+}
+
+.message-close-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 5px;
+}
+
+.message-close-btn:hover {
+    color: #eee;
+}
+
+/* Responsive Design for smaller screens */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+    .form-card {
+        padding: 30px 25px;
+        margin: 0 10px; /* Add some margin on very small screens */
+    }
+
+    .form-title {
+        font-size: 2rem;
+    }
+
+    .form-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 25px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        padding: 12px 15px;
+        font-size: 1rem;
+    }
+
+    .signup-btn {
+        padding: 14px;
+        font-size: 1.05rem;
+    }
+
+    .checkbox-label, .login-link {
+        font-size: 0.85rem;
+    }
+
+    .error-message {
+        font-size: 0.75rem;
+    }
+}
+
